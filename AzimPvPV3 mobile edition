@@ -1,0 +1,65 @@
+-- AZIM PvP V5 MOBILE
+local p=game:GetService("Players").LocalPlayer
+local g=Instance.new("ScreenGui")
+g.Name="AZIM_PvP_V5"
+g.ResetOnSpawn=false
+g.Parent=p:WaitForChild("PlayerGui")
+
+local f=Instance.new("Frame",g)
+f.Size=UDim2.fromOffset(250,210)
+f.Position=UDim2.new(.5,-125,.5,-105)
+f.BackgroundColor3=Color3.fromRGB(25,15,40)
+Instance.new("UICorner",f).CornerRadius=UDim.new(0,12)
+
+local t=Instance.new("TextLabel",f)
+t.Size=UDim2.new(1,0,0,48)
+t.BackgroundColor3=Color3.fromRGB(85,35,135)
+t.Text="AZIM PvP V5 MOBILE"
+t.TextColor3=Color3.new(1,1,1)
+t.TextSize=17
+t.Parent=f
+
+local x=Instance.new("TextButton",f)
+x.Size=UDim2.fromOffset(45,45)
+x.Position=UDim2.new(1,-48,0,1)
+x.Text="X"
+x.TextSize=22
+x.TextColor3=Color3.new(1,1,1)
+x.BackgroundColor3=Color3.fromRGB(160,35,80)
+x.Parent=f
+
+local b=Instance.new("TextButton",f)
+b.Size=UDim2.new(1,-24,0,48)
+b.Position=UDim2.fromOffset(12,65)
+b.Text="PLAYER ESP: OFF"
+b.TextSize=16
+b.BackgroundColor3=Color3.fromRGB(85,35,135)
+b.TextColor3=Color3.new(1,1,1)
+b.Parent=f
+
+local az=Instance.new("TextButton",g)
+az.Size=UDim2.fromOffset(55,55)
+az.Position=UDim2.new(0,12,.5,0)
+az.Text="AZ"
+az.TextSize=20
+az.BackgroundColor3=Color3.fromRGB(100,45,160)
+az.TextColor3=Color3.new(1,1,1)
+az.Visible=false
+az.Parent=g
+Instance.new("UICorner",az)
+
+x.MouseButton1Click:Connect(function()
+ f.Visible=false
+ az.Visible=true
+end)
+
+az.MouseButton1Click:Connect(function()
+ f.Visible=true
+ az.Visible=false
+end)
+
+local on=false
+b.MouseButton1Click:Connect(function()
+ on=not on
+ b.Text="PLAYER ESP: "..(on and "ON" or "OFF")
+end)
